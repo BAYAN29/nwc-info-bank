@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بنك المعلومات المياه الوطنية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#005BAC;
+  --secondary:#00A1E0;
+  --accent:#E6F4FB;
+  --bg:#F4FAFF;
+  --text:#1E2A32;
+  --glass:rgba(255,255,255,0.9);
+}
+
+/* RESET */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Tahoma, system-ui;
+  background:radial-gradient(circle at top,#E6F4FB,#F4FAFF);
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#005BAC,#00A1E0);
+  color:white;
+  padding:22px 16px 26px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+header h1{
+  margin:0;
+  font-size:1.45rem;
+}
+header p{
+  margin:8px 0 0;
+  font-size:.85rem;
+  opacity:.97;
+}
+
+/* MAIN LAYOUT */
+main{
+  max-width:1150px;
+  margin:18px auto 40px;
+  padding:0 14px 32px;
+}
+
+/* SEARCH */
+.search-box{
+  background:var(--glass);
+  padding:10px 14px;
+  border-radius:16px;
+  margin:12px 0 18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.search-box span{
+  font-size:1.1rem;
+}
+.search-box input{
+  width:100%;
+  border:none;
+  background:transparent;
+  outline:none;
+  font-size:.9rem;
+  color:var(--text);
+}
+
+/* ICON NAV */
+nav.icon-nav{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-bottom:16px;
+}
+
+nav.icon-nav button{
+  border:none;
+  padding:10px 8px 12px;
+  border-radius:18px;
+  background:var(--glass);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  transition:.25s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,.06);
+}
+
+nav.icon-nav button .content{
+  position:relative;
+  z-index:1;
+}
+
+nav.icon-nav button .icon-circle{
+  width:44px;
+  height:44px;
+  margin:0 auto 6px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#ffffff,#E6F4FB);
+  font-size:1.4rem;
+  box-shadow:0 6px 14px rgba(0,0,0,.08);
+  animation:float 3s ease-in-out infinite;
+}
+
+nav.icon-nav button span{
+  display:block;
+  font-size:.78rem;
+  color:#1E2A32;
+}
+
+nav.icon-nav button.active{
+  transform:translateY(-2px);
+  box-shadow:0 14px 32px rgba(0,0,0,.14);
+}
+nav.icon-nav button.active .icon-circle{
+  background:radial-gradient(circle,#005BAC,#00A1E0);
+  color:white;
+}
+
+/* icon animation */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-4px);}
+  100%{transform:translateY(0);}
+}
+
+/* SECTIONS */
+section{
+  display:none;
+  background:var(--glass);
+  margin-bottom:16px;
+  border-radius:22px;
+  padding:16px 16px 18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.09);
+  border-right:6px solid var(--primary);
+  position:relative;
+  overflow:hidden;
+}
+section.active{display:block;}
+
+section h2{
+  margin:0 0 8px;
+  color:var(--primary);
+  font-size:1.05rem;
+}
+section p,section li{
+  font-size:.86rem;
+}
+
+/* TABLES */
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.83rem;
+  margin-top:8px;
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+}
+th,td{
+  border:1px solid #e1e4ee;
+  padding:7px;
+  text-align:right;
+}
+th{
+  background:#f2f6fb;
+  font-weight:600;
+}
+
+/* WARNING BOX */
+.warning{
+  background:#FFF9E0;
+  padding:8px 10px;
+  border-radius:10px;
+  margin-top:10px;
+  font-size:.82rem;
+  border:1px dashed #FBC02D;
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+}
+.warning span{
+  font-size:1.2rem;
+  margin-top:-2px;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  font-size:.8rem;
+  color:#5f6e7a;
+  margin-top:20px;
+  line-height:1.6;
+}
+.footer a{
+  color:#005BAC;
+  text-decoration:none;
+}
+</style>
+
+<script>
+function show(id){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("btn-"+id).classList.add("active");
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function searchText(val){
+  const term = val.toLowerCase().trim();
+  const sections = document.querySelectorAll("main section");
+  if(!term){
+    sections.forEach(sec=>sec.style.display="block");
+    return;
+  }
+  sections.forEach(sec=>{
+    const match = sec.innerText.toLowerCase().includes(term);
+    sec.style.display = match ? "block" : "none";
+  });
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <h1>بنك المعلومات – شركة المياه الوطنية</h1>
+  <p>دليل الموظف لمراكز الاتصال – قسم الصهاريج</p>
+</header>
+
+<main>
+
+<div class="search-box">
+  <span>🔍</span>
+  <input type="search" placeholder="ابحث داخل معلومات الصهاريج (مثل: المدد، سقيا، حساب الصهريج)..." oninput="searchText(this.value)">
+</div>
+
+<nav class="icon-nav">
+  <button id="btn-def" class="active" onclick="show('def')">
+    <div class="content">
+      <div class="icon-circle">💧</div>
+      <span>تعريف الخدمة</span>
+    </div>
+  </button>
+
+  <button id="btn-bar" onclick="show('bar')">
+    <div class="content">
+      <div class="icon-circle">🚫</div>
+      <span>عوائق الطلب</span>
+    </div>
+  </button>
+
+  <button id="btn-time" onclick="show('time')">
+    <div class="content">
+      <div class="icon-circle">⏱️</div>
+      <span>المدد التنفيذية</span>
+    </div>
+  </button>
+
+  <button id="btn-check" onclick="show('check')">
+    <div class="content">
+      <div class="icon-circle">✅</div>
+      <span>إجراءات التحقق</span>
+    </div>
+  </button>
+
+  <button id="btn-steps" onclick="show('steps')">
+    <div class="content">
+      <div class="icon-circle">📲</div>
+      <span>خطوات الطلب</span>
+    </div>
+  </button>
+
+  <button id="btn-cancel" onclick="show('cancel')">
+    <div class="content">
+      <div class="icon-circle">🔁</div>
+      <span>الإلغاء والتفعيل</span>
+    </div>
+  </button>
+
+  <button id="btn-complaint" onclick="show('complaint')">
+    <div class="content">
+      <div class="icon-circle">📢</div>
+      <span>الشكاوى</span>
+    </div>
+  </button>
+
+  <button id="btn-account" onclick="show('account')">
+    <div class="content">
+      <div class="icon-circle">🏠</div>
+      <span>حساب الصهريج</span>
+    </div>
+  </button>
+
+  <button id="btn-cards" onclick="show('cards')">
+    <div class="content">
+      <div class="icon-circle">🎫</div>
+      <span>كروت سقيا</span>
+    </div>
+  </button>
+
+  <button id="btn-ban" onclick="show('ban')">
+    <div class="content">
+      <div class="icon-circle">🚚</div>
+      <span>المنع المروري</span>
+    </div>
+  </button>
+
+  <button id="btn-fast" onclick="show('fast')">
+    <div class="content">
+      <div class="icon-circle">⚡</div>
+      <span>الحلول السريعة</span>
+    </div>
+  </button>
+</nav>
+
+<section id="def" class="active">
+  <h2>تعريف خدمة الصهاريج</h2>
+  <p>
+  خدمة تزويد العقار بصهريج مياه صالحة للشرب أو صهريج صرف صحي،
+  يتم طلبها عبر القنوات الرقمية الرسمية مقابل مالي،
+  وتُستخدم في الحالات التي يقرّها دليل الخدمات وتعاميم شركة المياه الوطنية.
+  </p>
+  <ul>
+    <li>عدم وصول شبكة المياه للعقار (خارج الشبكة).</li>
+    <li>وجود انقطاع مياه مسجّل على الحي أو الحساب.</li>
+    <li>أعمال صيانة على الشبكة تؤدي لانقطاع مؤقت.</li>
+  </ul>
+</section>
+
+<section id="bar">
+  <h2>عوائق الطلب</h2>
+  <ul>
+    <li>مديونية متجاوزة للحد المسموح حسب التعميم.</li>
+    <li>نوع استخدام غير سكني في حال قصر الخدمة على السكني.</li>
+    <li>الحي غير مخدوم بصهاريج وفق تعاميم التشغيل.</li>
+    <li>عدم وجود حساب صهريج للأحياء خارج الشبكة في المدن التي تشترطه.</li>
+    <li>وجود طلب صهريج قائم لنفس العقار ضمن المدة التنفيذية.</li>
+  </ul>
+</section>
+
+<section id="time">
+  <h2>المدد التنفيذية (نموذج يحدَّث حسب التعاميم)</h2>
+  <table>
+    <tr><th>المدينة</th><th>المدة التنفيذية لصهريج المياه</th></tr>
+    <tr><td>الرياض – جدة</td><td>12 ساعة (مثال)</td></tr>
+    <tr><td>المنطقة الشرقية</td><td>3 ساعات (مثال)</td></tr>
+    <tr><td>باقي المدن</td><td>5 ساعات (مثال)</td></tr>
+  </table>
+  <p><strong>صهريج الصرف الصحي:</strong> مثال 4 ساعات خارج أوقات المنع المروري – تُراجع من آخر تعميم تشغيلي.</p>
+</section>
+
+<section id="check">
+  <h2>إجراءات التحقق من الحساب والطلب</h2>
+  <ul>
+    <li>التحقق من هوية العميل واسم صاحب الحساب.</li>
+    <li>مطابقة رقم الجوال وتحديثه عند الحاجة.</li>
+    <li>التحقق من رقم الحساب وموقع العقار وحدود الخدمة.</li>
+    <li>مراجعة حالة الطلب في النظام (جديد – جاري التنفيذ – تم التوصيل – ملغي).</li>
+    <li>التحقق من عدم وجود طلب صهريج آخر لنفس العقار ضمن المدة التنفيذية.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>خطوات طلب الصهريج (من جهة العميل)</h2>
+  <ol>
+    <li>الدخول إلى تطبيق شركة المياه الوطنية أو الفرع الإلكتروني.</li>
+    <li>اختيار خدمة: صهريج مياه أو صهريج صرف صحي.</li>
+    <li>تحديد موقع العقار على الخريطة والتأكد من صحة البيانات.</li>
+    <li>اختيار حجم الصهريج وعدد الوحدات (إن وُجد).</li>
+    <li>اعتماد الطلب وإتمام عملية السداد الإلكتروني.</li>
+  </ol>
+</section>
+
+<section id="cancel">
+  <h2>الإلغاء وإعادة التفعيل</h2>
+  <p><strong>الإلغاء:</strong> عن طريق القنوات الرقمية (متابعة الطلبات &gt; تفاصيل الطلب &gt; إلغاء).</p>
+  <p><strong>إعادة التفعيل:</strong> متاحة لبعض الحالات من شاشة متابعة الطلب حسب الصلاحيات والنظام.</p>
+  <div class="warning">
+    <span>⚠️</span>
+    <div>في حال عدم تجاوب العميل مع السائق أو مركز الاتصال، قد يُعلَّق الطلب لفترة محددة ثم يُلغى تلقائيًا وفقًا للتعميم التشغيلي.</div>
+  </div>
+</section>
+
+<section id="complaint">
+  <h2>الشكاوى على خدمة الصهاريج</h2>
+  <ul>
+    <li>تأخر الصهريج عن المدة التنفيذية المعتمدة.</li>
+    <li>عدم وصول الصهريج رغم أن حالة الطلب (جاري التنفيذ) بدون تحديث.</li>
+    <li>ملاحظات على جودة الخدمة بحسب ما يرد في تعاميم الشكاوى.</li>
+  </ul>
+  <div class="warning">
+    <span>ℹ️</span>
+    <div>لا تُسجَّل شكوى تأخير إذا كانت حالة الطلب (تم التوصيل) والمدة ضمن الإطار المحدد في التعميم.</div>
+  </div>
+</section>
+
+<section id="account">
+  <h2>حساب الصهريج</h2>
+  <p>يُستخدم للعقارات الواقعة خارج شبكة المياه، ويُعد قناة رسمية لطلبات الصهاريج فقط.</p>
+  <ul>
+    <li>المدة المتوقعة لإنشاء حساب صهريج: مثال حتى 15 يوم عمل (تُعتمد من التعميم).</li>
+    <li>المتطلبات العامة (تختلف حسب المنطقة): صك ملكية، إثبات سكن، بيانات موقع.</li>
+    <li>يتم التقديم عبر القنوات الإلكترونية أو الفرع الإلكتروني حسب الإجراءات.</li>
+  </ul>
+</section>
+
+<section id="cards">
+  <h2>كروت سقيا</h2>
+  <ul>
+    <li>برنامج لتزويد بعض القرى والهجر بالمياه عن طريق صهاريج وفق ضوابط محددة.</li>
+    <li>يتم تحديد نصيب الفرد أو الأسرة من خلال تعميم برنامج السقيا.</li>
+    <li>توجد قرى وهجر مستثناة يتم ذكرها بالاسم في التعميم التشغيلي.</li>
+  </ul>
+</section>
+
+<section id="ban">
+  <h2>أوقات المنع المروري لصهاريج المياه (نموذج)</h2>
+  <p>تُراعى أوقات منع مرور الشاحنات والصهاريج عند احتساب المدة التنفيذية:</p>
+  <table>
+    <tr><th>المدينة</th><th>الفترة الممنوعة</th></tr>
+    <tr><td>الرياض</td><td>6–9 صباحًا / 3–6 مساءً</td></tr>
+    <tr><td>مكة المكرمة</td><td>5–9 مساءً</td></tr>
+    <tr><td>المنطقة الشرقية</td><td>6–8 صباحًا</td></tr>
+  </table>
+</section>
+
+<section id="fast">
+  <h2>الحلول السريعة</h2>
+  <table>
+    <tr><th>المشكلة</th><th>الحل المقترح للموظف</th></tr>
+    <tr>
+      <td>تأخر وصول الصهريج</td>
+      <td>التحقق من حالة الطلب، وفي حال تجاوز المدة يتم تسجيل شكوى تأخير (ناقلة) حسب التعميم.</td>
+    </tr>
+    <tr>
+      <td>رفض الطلب</td>
+      <td>مراجعة سبب الرفض (مديونية، نوع الاستخدام، موقع العقار)، ثم توضيح الإجراء المطلوب للعميل لإعادة الطلب.</td>
+    </tr>
+    <tr>
+      <td>المبلغ لم يُسترد بعد الإلغاء</td>
+      <td>إبلاغ العميل بأن استرجاع المبلغ يتم خلال مدة تقريبية من 5 إلى 15 يوم عمل حسب قناة السداد وسياسة البنوك.</td>
+    </tr>
+  </table>
+</section>
+
+<div class="footer">
+  <div>الرقم الموحد لخدمة العملاء: 920001744</div>
+  <div>الموقع الإلكتروني لشركة المياه الوطنية: <a href="https://www.nwc.com.sa" target="_blank">www.nwc.com.sa</a></div>
+</div>
+
+</main>
+</body>
+</html>
